@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit post - My Blog</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="/">My Blog</a>
+    <div class="nav-links" id="navAuthSlot"></div>
+  </nav>
+
+  <main class="container page-content">
+    <h1>Edit post</h1>
+    <form id="editBlogForm">
+      <label for="title">Title</label>
+      <input type="text" id="title" required>
+
+      <label for="category">Category</label>
+      <select id="category" required>
+        <option value="" disabled>Choose a category</option>
+        <option value="economics">Economics</option>
+        <option value="philosophy">Philosophy</option>
+        <option value="science">Science</option>
+        <option value="politics">Politics</option>
+      </select>
+
+      <label for="coverImage">Replace cover image (optional)</label>
+      <div id="currentCoverPreview" class="helper-text"></div>
+      <input type="file" id="coverImage" accept="image/*">
+
+      <label for="tags">Tags (comma-separated)</label>
+      <input type="text" id="tags" placeholder="nodejs, mongodb, tutorial">
+
+      <label for="content">Content</label>
+      <textarea id="content" rows="14" required></textarea>
+
+      <div class="error-msg" id="errorMsg"></div>
+      <button class="btn" type="submit">Save changes</button>
+      <p class="helper-text">Saving will regenerate the post's slug if you change the title. The AI summary is not auto-refreshed here - use the "Regenerate summary" button on the post page after saving.</p>
+    </form>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/navbar.js"></script>
+  <script src="/js/editBlog.js"></script>
+</body>
+</html>
